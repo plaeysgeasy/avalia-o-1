@@ -1,0 +1,41 @@
+import java.util.Scanner;
+
+public class MediaEscolar {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[8];
+
+        // Recebendo as 8 notas
+        System.out.println("Digite as 8 notas do aluno:");
+        for (int i = 0; i < 8; i++) {
+            notas[i] = sc.nextDouble();
+        }
+
+        // Cálculo das médias bimestrais (2 notas por bimestre)
+        double[] mediaBimestral = new double[4];
+        for (int i = 0; i < 4; i++) {
+            mediaBimestral[i] = (notas[i * 2] + notas[i * 2 + 1]) / 2;
+        }
+
+        // Cálculo das médias semestrais (2 bimestres por semestre)
+        double[] mediaSemestral = new double[2];
+        mediaSemestral[0] = (mediaBimestral[0] + mediaBimestral[1]) / 2;
+        mediaSemestral[1] = (mediaBimestral[2] + mediaBimestral[3]) / 2;
+
+        // Média final (média dos dois semestres)
+        double mediaFinal = (mediaSemestral[0] + mediaSemestral[1]) / 2;
+
+        // Exibir resultados
+        System.out.println("1º Bimestre: " + mediaBimestral[0]);
+        System.out.println("2º Bimestre: " + mediaBimestral[1]);
+        System.out.println("1º Semestre: " + mediaSemestral[0]);
+
+        System.out.println("3º Bimestre: " + mediaBimestral[2]);
+        System.out.println("4º Bimestre: " + mediaBimestral[3]);
+        System.out.println("2º Semestre: " + mediaSemestral[1]);
+
+        System.out.println("Média Final: " + mediaFinal);
+
+        sc.close();
+    }
+}
